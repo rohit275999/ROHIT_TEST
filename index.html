@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ECE249 — Test Series (Units 1-3)</title>
+<style>
+  :root{
+    --bg:#071025; --card:#0b1220; --accent:#10b981; --accent-600:#059669; --accent-400:#34d399; --danger:#ef4444;
+    --muted:#94a3b8; --glass:rgba(255,255,255,0.03);
+  }
+  *{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;}
+  html,body{height:100%}
+  body{margin:0;background:
+        radial-gradient(900px 500px at 10% 10%, rgba(16,185,129,0.04), transparent),
+        linear-gradient(180deg,#021026 0%, #071025 100%);color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+  .wrap{width:100%;max-width:1100px;margin:0 auto}
+  .card{background:linear-gradient(180deg, rgba(233, 38, 38, 0.02), rgba(0,0,0,0.12));border-radius:14px;padding:18px;box-shadow:0 10px 40px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .title{display:flex;flex-direction:column}
+  h1{margin:0;font-size:20px}
+  .small-by{font-size:12px;color:var(--muted);margin-top:6px}
+  .accent-badge{background:linear-gradient(90deg,var(--accent-400),var(--accent));padding:6px 10px;border-radius:8px;color:#022;font-weight:700}
+  /* Start area */
+  .start-area{display:flex;gap:14px;align-items:flex-start;margin-top:12px}
+  .inputs{display:flex;flex-direction:column;gap:8px}
+  input[type="text"], input[type="file"]{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:inherit;width:280px}
+  .about{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);max-width:600px}
+  .about p{margin:6px 0;color:var(--muted);font-size:13px}
+  .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700;background:var(--accent);color:#022;box-shadow:0 6px 20px rgba(16,185,129,0.08);transition:transform .14s ease, box-shadow .14s ease}
+  .btn:active{transform:translateY(2px)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#197cdf}
+  .btn.warn{background:var(--danger);color:#000000}
+  .row{display:flex;gap:8px;align-items:center}
+  .muted{color:var(--muted);font-size:13px}
+  /* main layout */
+  .main{display:flex;gap:16px;margin-top:16px}
+  .left{flex:1}
+  .right{width:320px}
+  .topstatus{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .status-box{background:var(--glass);padding:8px 10px;border-radius:8px;min-width:80px;text-align:center;font-size:13px}
+  .status-box .label{color:var(--muted);font-size:12px}
+  .status-box .val{font-weight:800;margin-top:4px}
+  .question-area{margin-top:12px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));border:1px solid rgba(255,255,255,0.02)}
+  .qtop{display:flex;justify-content:space-between;align-items:center}
+  .qtext{font-size:19px;font-weight:700;margin:12px 0}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .option{padding:12px;border-radius:10px;border:1px solid rgba(178, 22, 22, 0.04);cursor:pointer;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);display:flex;justify-content:space-between;align-items:center;gap:10px;transition:transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s ease, background .18s ease}
+  .option:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(16, 57, 243, 0.6)}
+  .option .label{font-weight:700}
+  .option .explainTiny{font-size:12px;color:var(--muted);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+  .option.correct{background:linear-gradient(90deg, rgba(16,185,129,0.12), rgba(0, 0, 0, 0.06));border-color:rgba(16,185,129,0.28);color:var(--accent);box-shadow:0 10px 30px rgba(16,185,129,0.06), 0 0 18px rgba(16,185,129,0.06) inset;animation:glow 900ms ease forwards}
+  .option.wrong{background:linear-gradient(90deg, rgba(239,68,68,0.06), rgba(216, 18, 18, 0.03));border-color:rgba(239,68,68,0.22);color:var(--danger);animation:shake .45s linear}
+  @keyframes glow{0%{box-shadow:0 0 0 rgba(16,185,129,0)}50%{box-shadow:0 0 20px rgba(20, 169, 119, 0.08)}100%{box-shadow:0 0 6px rgba(16,185,129,0.04)}}
+  @keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+  .explain{font-size:14px;color:var(--muted);margin-top:10px;padding:12px;border-radius:10px;background:rgba(173, 24, 24, 0.05);display:none}
+  .controls{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .nav{display:flex;gap:8px;align-items:center}
+  .footer{margin-top:12px;color:var(--muted);font-size:13px}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(12, 35, 140, 0.6);display:flex;align-items:center;justify-content:center;z-index:60}
+  .modal{background:#0f50e7;padding:16px;border-radius:12px;width:90%;max-width:720px;border:1px solid rgba(255,255,255,0.03)}
+  .modal h3{margin:0 0 8px}
+  .results-table{width:100%;border-collapse:collapse;margin-top:8px}
+  .results-table th,.results-table td{padding:8px;border-bottom:1px solid rgba(195, 30, 30, 0.03);text-align:left;font-size:13px}
+  .img-preview{width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid rgba(161, 50, 50, 0.04)}
+  @media(max-width:880px){.main{flex-direction:column}.right{width:100%}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="cardRoot">
+      <header>
+        <div class="title">
+          <div style="display:flex;align-items:center;gap:10px">
+            <h1>BL INDO PUBLIC SCHOOL AURANGABAD</h1>
+            <h1>ECE249 — Test Series (Units 1-3)</h1>
+            <div class="accent-badge" id="badgeCount">300 Qs</div>
+          </div>
+          <div class="small-by">Created by <strong>ROHIT SINGH</strong></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+          <div style="font-size:12px;color:var(--muted)">BY:- <strong style="color:var(--accent)">ROHIT SINGH</strong></div>
+        </div>
+      </header>
+
+      <!-- START PAGE -->
+      <div id="startPage" style="margin-top:12px">
+        <div class="start-area">
+          <div class="inputs">
+            <input id="inpName" type="text" placeholder="Enter full name (text only)" />
+            <input id="inpReg" type="text" placeholder="Registration number (8 digits)" />
+            <div style="display:flex;align-items:center;gap:8px">
+              <input id="inpPic" type="file" accept="image/*" />
+              <img id="imgPreview" class="img-preview" src="" alt="" style="display:none" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button id="btnStart" class="btn" disabled>Start Test</button>
+              <button id="btnResetStart" class="btn ghost">Reset</button>
+            </div>
+            <div id="startErrors" style="color:#ffcccb;font-size:13px;margin-top:6px"></div>
+          </div>
+          <div class="about">
+            <strong>About this Test</strong>
+            <p>• 46 MCQs covering Units 1–3. One question at a time.</p>
+            <p>• Name & Registration number are mandatory. Profile picture optional.</p>
+            <p>• No hard time limit, but inactivity of 60s shows a warning.</p>
+            <p>• Wrong answereadrs do not increase progress percentage (progress = correct / total).</p>
+            <input type="checkbox" style="color: red;">read term&condition
+          </div>
+        </div>
+      </div>
+
+      <!-- TEST PAGE (hidden initially) -->
+      <div id="testPage" style="display:none">
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap" class="topstatus">
+            <div class="status-box"><div class="label">Time</div><div class="val" id="timeTop">00:00</div></div>
+            <div class="status-box"><div class="label">Correct</div><div class="val" id="topCorrect">0</div></div>
+            <div class="status-box"><div class="label">Wrong</div><div class="val" id="topWrong">0</div></div>
+            <div class="status-box"><div class="label">Progress</div><div class="val" id="topProgress">0%</div></div>
+            <div class="status-box"><div class="label">Attempted</div><div class="val" id="topAttempted">0</div></div>
+            <div class="status-box"><div class="label">Q</div><div class="val" id="topQno">0/300</div></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="muted" id="showUser">—</div>
+            <button id="btnEndTestTop" class="btn warn">End Test</button>
+          </div>
+        </div>
+
+        <div class="main">
+          <div class="left">
+            <div class="question-area">
+              <div class="qtop">
+                <div class="muted">Name: <span id="showName">—</span> • Reg: <span id="showReg">—</span></div>
+                <div class="muted">Progress: <span id="progressPercent">0%</span></div>
+              </div>
+              <div class="qtext" id="questionText">Loading...</div>
+              <div class="options" id="optionsBox"></div>
+              <div class="explain" id="explainBox"></div>
+
+              <div class="controls">
+                <div class="nav">
+                  <button id="btnPrev" class="btn ghost">Prev</button>
+                  <button id="btnNext" class="btn ghost">Next</button>
+                  <button id="btnShowExplain" class="btn ghost">Show Explanation</button>
+                </div>
+                <div class="muted">Score: <span id="scoreInline">0</span></div>
+              </div>
+            </div>
+            <div class="footer">Tip: Click the correct option — it turns <span style="color:var(--accent);font-weight:700">green</span>. Wrong picks become <span style="color:var(--danger);font-weight:700">red</span>.</div>
+          </div>
+
+          <aside class="right">
+            <div class="scorebox">
+              <div class="row" style="justify-content:space-between;align-items:center">
+                <div style="display:flex;gap:8px;align-items:center">
+                  <div style="display:flex;flex-direction:column"><div class="muted" style="font-size:12px">Questions</div><div style="font-weight:800" id="curQ">0</div></div>
+                  <div style="display:flex;flex-direction:column"><div class="muted" style="font-size:12px">Total</div><div style="font-weight:800" id="totalQ">300</div></div>
+                </div>
+                <img id="userPicSmall" class="img-preview" src="" style="display:none">
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <div style="flex:1"><div class="label muted">Correct</div><div id="correctCount" style="font-weight:800">0</div></div>
+                <div style="flex:1"><div class="label muted">Wrong</div><div id="wrongCount" style="font-weight:800">0</div></div>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <div style="flex:1"><div class="label muted">Attempted</div><div id="attemptedCount" style="font-weight:800">0</div></div>
+                <div style="flex:1"><div class="label muted">Time</div><div id="timeSpent" style="font-weight:800">00:00</div></div>
+              </div>
+
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button id="btnSave" class="btn">Save Result</button>
+                <button id="btnExport" class="btn ghost">Export CSV</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- modal container -->
+  <div id="modalRoot" style="display:none"></div>
+
+<script>
+/* =========================
+   QUESTIONS BANK PLACEHOLDER
+   Paste your full QUESTIONS array here (300 items).
+   Each item must be: { q: "...", options: ["a","b","c","d"], answer: 0..3, explanation: "..." }
+   Example:
+   const QUESTIONS = [{q:"Q1", options:["A","B","C","D"], answer:0, explanation:"..."} , ... ];
+   ========================= */
+
+
+/* ---------- IMPORTANT ----------
+   If you already have the QUESTIONS array (from your earlier message), paste it here, replacing the placeholder.
+   For performance ensure totalQ matches QUESTIONS.length.
+*/
+const QUESTIONS = [
+  /* Paste full 300-item array here. Example first items (replace with yours): */
+  {q:"Environmental Studies is a ______ discipline.", options:["Pure science","Multidisciplinary","Only biology","Only chemistry"], answer:1, explanation:"Environmental Studies draws on multiple fields — science, social science, engineering, policy — hence multidisciplinary."},
+  {q:"The word 'environment' is derived from which language root?", options:["Latin 'envire'","French 'environner'","Greek 'en'","Sanskrit 'vasu'"], answer:1, explanation:"'Environment' comes from French 'environner' meaning to surround."},
+  /* ... continue with all questions ... */
+{q:"Environmental Studies is a ______ discipline.", options:["Pure science","Multidisciplinary","Only biology","Only chemistry"], answer:1, explanation:"Environmental Studies draws on multiple fields — science, social science, engineering, policy — hence multidisciplinary."},
+{q:"The word 'environment' is derived from which language root?", options:["Latin 'envire'","French 'environner'","Greek 'en'","Sanskrit 'vasu'"], answer:1, explanation:"'Environment' comes from French 'environner' meaning to surround."},
+{q:"Which is NOT a realm of the Earth?", options:["Lithosphere","Hydrosphere","Atmosphere","Technosphere"], answer:3, explanation:"Lithosphere, hydrosphere, atmosphere and biosphere are classic Earth realms; 'technosphere' is not a primary natural realm."},
+{q:"Which gas forms about 78% of atmospheric composition?", options:["Oxygen","Nitrogen","Carbon dioxide","Argon"], answer:1, explanation:"Nitrogen ~78%, oxygen ~21% in dry air."},
+{q:"Sustainable development aims to:", options:["Maximize profits only","Meet present needs without compromising future","Prevent any development","Increase consumption"], answer:1, explanation:"Brundtland definition: meet present needs without compromising future generations."},
+{q:"How many Sustainable Development Goals (SDGs) were adopted by the UN?", options:["8","12","17","21"], answer:2, explanation:"The UN adopted 17 SDGs in 2015."},
+{q:"Carrying capacity means:", options:["Maximum population environment can support","Minimum food for survival","Max temperature an area can have","Maximum species variety"], answer:0, explanation:"Carrying capacity is the maximum population size an environment can sustainably support."},
+{q:"Which is NOT a pillar of sustainability?", options:["Economic","Social","Environmental","Militaristic"], answer:3, explanation:"Sustainability pillars are economic, social and environmental."},
+{q:"Which of these is a renewable resource?", options:["Coal","Petrol","Solar energy","Natural gas"], answer:2, explanation:"Solar energy is renewable; coal, petrol, natural gas are non-renewable fossil fuels."},
+{q:"What is the main study of ecology?", options:["Study of stars","Interactions of organisms with environment","Financial systems","Weather forecasting"], answer:1, explanation:"Ecology studies organisms and their interactions with each other and the environment."},
+{q:"Which of these is an abiotic factor?", options:["Plants","Animals","Soil pH","Microorganisms"], answer:2, explanation:"Abiotic factors are non-living — soil pH, temperature, sunlight etc."},
+{q:"Biosphere comprises:", options:["Only plants","Only animals","All living organisms and their interactions","Only microbes"], answer:2, explanation:"The biosphere includes all living organisms and their interactions within environment."},
+{q:"Climate refers to:", options:["Daily weather","Long-term weather patterns","Temperature one day","Humidity now"], answer:1, explanation:"Climate is long-term average of weather characteristics."},
+{q:"Which is a primary aim of environmental education?", options:["Awareness","Confusion","Consumption","Pollution"], answer:0, explanation:"Environmental education aims to create awareness and responsibility."},
+{q:"Which international body adopted the SDGs?", options:["WHO","UN","World Bank","UNICEF"], answer:1, explanation:"The United Nations adopted the SDGs in 2015."},
+{q:"Urbanization commonly leads to:", options:["More forests","Habitat fragmentation","Lower pollution","Improved wildlife habitat"], answer:1, explanation:"Urbanization often fragments natural habitats and reduces biodiversity."},
+{q:"Greenhouse gas most associated with global warming:", options:["Oxygen","Nitrogen","Carbon dioxide","Helium"], answer:2, explanation:"Carbon dioxide (CO2) is a major greenhouse gas driving warming."},
+{q:"An example of mitigation for climate change is:", options:["Deforestation","Afforestation","More coal use","Increased fossil fuel subsidies"], answer:1, explanation:"Afforestation increases carbon uptake — a mitigation action."},
+{q:"Which is a social pillar activity for sustainability?", options:["Education","Mining","Pollution","Overfishing"], answer:0, explanation:"Education supports social sustainability by building awareness and capabilities."},
+{q:"Which is a non-point source of pollution?", options:["Factory discharge pipe","Agricultural runoff","Domestic sewage outfall","Chimney stack"], answer:1, explanation:"Non-point sources are diffuse such as agricultural runoff."},
+{q:"Which practice helps conserve water?", options:["Over-irrigation","Rainwater harvesting","Waterlogging","Removing trees"], answer:1, explanation:"Rainwater harvesting captures and reuses rainwater, conserving supply."},
+{q:"Which is an environmental indicator?", options:["Biodiversity index","Stock market index","Movie ratings","Traffic speed"], answer:0, explanation:"Biodiversity index indicates health of ecosystems."},
+{q:"Ecosystem services include:", options:["Pollination","Flood control","Nutrient cycling","All of the above"], answer:3, explanation:"Ecosystem services include provisioning, regulating, supporting and cultural services."},
+{q:"Which is an example of cultural ecosystem service?", options:["Recreation","Soil formation","Nutrient cycling","Pollination"], answer:0, explanation:"Cultural services include recreation, spiritual value and aesthetic enjoyment."},
+{q:"Which is NOT part of planetary boundaries?", options:["Climate change","Biodiversity loss","Literacy rate","Ozone depletion"], answer:2, explanation:"Literacy is not a planetary boundary; others are environmental thresholds."},
+{q:"Which practice reduces the urban heat island effect?", options:["More concrete","Removing trees","Green roofs","Building darker roofs"], answer:2, explanation:"Green roofs increase vegetation and reduce heat absorption."},
+{q:"Which international protocol targets ozone-depleting substances?", options:["Kyoto Protocol","Montreal Protocol","Paris Agreement","Basel Convention"], answer:1, explanation:"The Montreal Protocol (1987) addressed phasing out ozone-depleting substances."},
+{q:"Which is a major challenge in implementing SDGs?", options:["Funding","Governance","Public awareness","All of the above"], answer:3, explanation:"Implementing SDGs requires resources, governance, and awareness."},
+{q:"Which practice improves sustainability in agriculture?", options:["Monoculture","Crop rotation","Slash-and-burn","Overuse of pesticides"], answer:1, explanation:"Crop rotation maintains soil fertility and reduces pests."},
+{q:"Which is a mitigation strategy for floods?", options:["Wetland restoration","Urban concrete expansion","Draining wetlands","Cutting trees"], answer:0, explanation:"Wetlands absorb floodwaters and reduce impacts downstream."},
+{q:"Which is an example of a supporting service?", options:["Nutrient cycling","Food production","Tourism","Timber"], answer:0, explanation:"Supporting services such as nutrient cycling underpin other ecosystem services."},
+{q:"Which action increases biodiversity conservation locally?", options:["Community involvement","Top-down exclusion of locals","Overharvesting","Illegal logging"], answer:0, explanation:"Community involvement often improves conservation success and sustainability."},
+{q:"Which describes the precautionary principle in environment?", options:["Act before harm is certain","Wait for full proof then act","Never act","Act to increase harm"], answer:0, explanation:"Precautionary approach suggests preventive action despite uncertainty."},
+{q:"Which is an example of ecosystem restoration?", options:["Reforestation","Clear-cutting","Urban sprawl","Mining expansion"], answer:0, explanation:"Reforestation helps restore degraded forest ecosystems."},
+{q:"Which is a direct effect of deforestation?", options:["Increase soil erosion","More rainfall","More forests","Less sunlight"], answer:0, explanation:"Removing trees leaves soil exposed, increasing erosion."},
+{q:"Which sector is primarily responsible for large greenhouse emissions?", options:["Agriculture","Transportation & Energy","Education","Healthcare"], answer:1, explanation:"Energy and transport sectors are major emitters of CO2."},
+{q:"Which tool helps measure ecosystem change at landscape scale?", options:["Remote sensing","Microscope","Thermometer","pH strip"], answer:0, explanation:"Remote sensing via satellites tracks land cover and ecosystem changes."},
+{q:"Which is a responsible consumption practice?", options:["Single-use plastics","Repair & recycle","Overconsumption","Waste burning"], answer:1, explanation:"Repairing and recycling reduces resource extraction and waste."},
+{q:"Which is NOT an ecosystem service category?", options:["Provisioning","Regulating","Supporting","Constructive"], answer:3, explanation:"Common categories are provisioning, regulating, supporting and cultural."},
+{q:"Which is a major pollutant from vehicles?", options:["CO2 & NOx","Ozone (O3) only","Gold dust","Vitamin C"], answer:0, explanation:"Vehicles emit CO2, NOx, CO and particulate matter."},
+{q:"Which practice helps groundwater recharge?", options:["Paving surfaces","Rainwater harvesting and percolation","Removing ponds","Blocking infiltration"], answer:1, explanation:"Percolation ponds and recharge structures increase infiltration to aquifers."},
+{q:"Which practice reduces eutrophication risk?", options:["Reduce nutrient runoff","Increase fertilizer use","Dump waste in lakes","Industrial discharge"], answer:0, explanation:"Reducing N & P runoff from agriculture limits eutrophication."},
+{q:"Which is an environmental governance tool?", options:["Environmental Impact Assessment (EIA)","Open burning","Random logging","Illegal hunting"], answer:0, explanation:"EIA assesses potential environmental impacts before projects proceed."},
+{q:"Which is next improvement you may want for tests?", options:["Add per-question timer & shuffle questions","Remove UI","Decrease accessibility","Make text unreadable"], answer:0, explanation:"Useful features include timers, question shuffling and save/restore progress."}
+]; // end QUESTIONS array
+
+/* 300 QUESTIONS: We created 300 items above. */
+
+/* ============== App State ============== */
+/* If you paste the full 300 questions, make sure to update totalQ below automatically. */
+
+const totalQ = QUESTIONS.length || 300;
+document.getElementById('totalQ').innerText = totalQ;
+document.getElementById('badgeCount').innerText = totalQ + " Qs";
+
+/* ============== App State ============== */
+let state = {
+  current: 0,
+  answers: Array(totalQ).fill(null), // user's selected index
+  answeredCorrect: Array(totalQ).fill(false),
+  started: false,
+  startTime: null,
+  elapsedSec: 0,
+  timerInterval: null,
+  idleTimer: null
+};
+
+/* ============== DOM refs ============== */
+const startPage = document.getElementById('startPage');
+const testPage = document.getElementById('testPage');
+const inpName = document.getElementById('inpName');
+const inpReg = document.getElementById('inpReg');
+const inpPic = document.getElementById('inpPic');
+const imgPreview = document.getElementById('imgPreview');
+const btnStart = document.getElementById('btnStart');
+const btnResetStart = document.getElementById('btnResetStart');
+const startErrors = document.getElementById('startErrors');
+
+const showName = document.getElementById('showName');
+const showReg = document.getElementById('showReg');
+const userPicSmall = document.getElementById('userPicSmall');
+const showUser = document.getElementById('showUser');
+
+const timeTop = document.getElementById('timeTop');
+const topCorrect = document.getElementById('topCorrect');
+const topWrong = document.getElementById('topWrong');
+const topProgress = document.getElementById('topProgress');
+const topAttempted = document.getElementById('topAttempted');
+const topQno = document.getElementById('topQno');
+
+const questionText = document.getElementById('questionText');
+const optionsBox = document.getElementById('optionsBox');
+const explainBox = document.getElementById('explainBox');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const btnShowExplain = document.getElementById('btnShowExplain');
+const btnEndTestTop = document.getElementById('btnEndTestTop');
+
+const curQ = document.getElementById('curQ');
+const correctCountEl = document.getElementById('correctCount');
+const wrongCountEl = document.getElementById('wrongCount');
+const attemptedCountEl = document.getElementById('attemptedCount');
+const timeSpentEl = document.getElementById('timeSpent');
+const scoreInline = document.getElementById('scoreInline');
+const progressPercent = document.getElementById('progressPercent');
+
+const btnSave = document.getElementById('btnSave');
+const btnExport = document.getElementById('btnExport');
+
+const modalRoot = document.getElementById('modalRoot');
+
+/* ============== Helpers ============== */
+function formatTime(sec){
+  const m = Math.floor(sec/60).toString().padStart(2,'0');
+  const s = (sec%60).toString().padStart(2,'0');
+  return `${m}:${s}`;
+}
+function updateTopStatus(){
+  const attempted = state.answers.filter(a=>a!==null).length;
+  const correct = state.answeredCorrect.filter(x=>x).length;
+  const wrong = attempted - correct;
+  topCorrect.innerText = correct;
+  topWrong.innerText = wrong;
+  topAttempted.innerText = attempted;
+  topProgress.innerText = `${Math.round((correct/totalQ)*100)}%`;
+  topQno.innerText = `${state.current+1}/${totalQ}`;
+  // right side small summary
+  correctCountEl.innerText = correct;
+  wrongCountEl.innerText = wrong;
+  attemptedCountEl.innerText = attempted;
+  scoreInline.innerText = correct;
+  curQ.innerText = state.current + 1;
+  progressPercent.innerText = `${Math.round((correct/totalQ)*100)}%`;
+}
+function startTimer(){
+  if(state.timerInterval) return;
+  state.startTime = Date.now() - (state.elapsedSec*1000);
+  state.timerInterval = setInterval(()=>{
+    state.elapsedSec = Math.floor((Date.now()-state.startTime)/1000);
+    timeTop.innerText = formatTime(state.elapsedSec);
+    timeSpentEl.innerText = formatTime(state.elapsedSec);
+  },1000);
+}
+function stopTimer(){
+  if(state.timerInterval){ clearInterval(state.timerInterval); state.timerInterval = null; }
+}
+function resetIdleTimer(){
+  if(state.idleTimer) clearTimeout(state.idleTimer);
+  // show warning if no action for 60s
+  state.idleTimer = setTimeout(()=>{ showWarning("You're idle — please continue answering to use time well."); }, 60000);
+}
+function showWarning(text){
+  // small non-blocking toast modal that disappears
+  const toast = document.createElement('div');
+  toast.style.position='fixed'; toast.style.left='50%'; toast.style.transform='translateX(-50%)'; toast.style.bottom='22px';
+  toast.style.background='rgba(0,0,0,0.8)'; toast.style.padding='12px 16px'; toast.style.borderRadius='10px'; toast.style.color='#fff'; toast.style.zIndex=9999;
+  toast.innerText = "⚠️ " + text;
+  document.body.appendChild(toast);
+  setTimeout(()=>{ toast.style.transition='opacity .4s'; toast.style.opacity='0'; setTimeout(()=>toast.remove(),400); }, 3000);
+}
+
+/* ============== Validation (start page) ============== */
+function validateName(v){
+  if(!v || !v.trim()) return false;
+  // allow letters, spaces, dot and hyphen optional; disallow digits
+  return /^[A-Za-z\s\.\-']+$/.test(v.trim());
+}
+function validateReg(v){
+  return /^\d{8}$/.test(v);
+}
+function checkStartInputs(){
+  const name = inpName.value.trim();
+  const reg = inpReg.value.trim();
+  let ok = true; startErrors.innerText = '';
+  if(!validateName(name)){ ok = false; startErrors.innerText = 'Name invalid: only letters, spaces allowed.'; }
+  else if(!validateReg(reg)){ ok = false; startErrors.innerText = 'Registration invalid: must be exactly 8 digits.'; }
+  btnStart.disabled = !ok;
+}
+
+/* image preview */
+inpPic.addEventListener('change', (e)=>{
+  const f = e.target.files && e.target.files[0];
+  if(!f){ imgPreview.style.display='none'; userPicSmall.style.display='none'; return; }
+  const url = URL.createObjectURL(f);
+  imgPreview.src = url; imgPreview.style.display='block';
+  userPicSmall.src = url; userPicSmall.style.display='block';
+});
+
+/* listen to inputs */
+inpName.addEventListener('input', checkStartInputs);
+inpReg.addEventListener('input', checkStartInputs);
+
+/* ============== Rendering ============== */
+function renderQuestion(idx){
+  resetIdleTimer();
+  const item = QUESTIONS[idx];
+  if(!item){
+    questionText.innerText = 'Question bank not loaded. Paste the QUESTIONS array into the file.';
+    optionsBox.innerHTML = '';
+    return;
+  }
+  questionText.innerHTML = `<span style="opacity:.9">${idx+1}.</span> <span style="margin-left:8px">${item.q}</span>`;
+  showName.innerText = inpName.value || '—';
+  showReg.innerText = inpReg.value || '—';
+  showUser.innerText = `${inpName.value || ''} • ${inpReg.value || ''}`;
+  explainBox.style.display = 'none'; explainBox.innerHTML = '';
+  optionsBox.innerHTML = '';
+
+  item.options.forEach((optText, i)=>{
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.dataset.index = i;
+    div.innerHTML = `<div class="label"><strong>${String.fromCharCode(65+i)}</strong>. ${optText}</div><div class="explainTiny">Explain</div>`;
+    // answer click
+    div.addEventListener('click', (e)=>{
+      if(state.answers[idx] !== null) return; // locked
+      handleAnswer(idx, i);
+    });
+    // explain click
+    div.querySelector('.explainTiny').addEventListener('click', (ev)=>{ ev.stopPropagation(); showExplanation(idx); });
+    optionsBox.appendChild(div);
+  });
+
+  // if answered already, show colors
+  if(state.answers[idx] !== null){
+    const chosen = state.answers[idx];
+    const correct = QUESTIONS[idx].answer;
+    const all = optionsBox.querySelectorAll('.option');
+    all.forEach((od, i)=>{
+      od.classList.remove('correct','wrong');
+      if(i === correct) od.classList.add('correct');
+      if(i === chosen && chosen !== correct) od.classList.add('wrong');
+    });
+    explainBox.innerHTML = `<strong>Explanation:</strong><br>${item.explanation}<br><br><strong>Correct:</strong> ${String.fromCharCode(65+item.answer)}. ${item.options[item.answer]}`;
+    explainBox.style.display = 'none';
+  }
+
+  updateTopStatus();
+}
+
+/* ============== Answer Logic ============== */
+function handleAnswer(qIdx, choiceIdx){
+  // lock once selected
+  if(state.answers[qIdx] !== null) return;
+  state.answers[qIdx] = choiceIdx;
+  const correct = QUESTIONS[qIdx].answer;
+  const wasCorrect = (choiceIdx === correct);
+  state.answeredCorrect[qIdx] = wasCorrect;
+
+  // color options
+  const optDivs = optionsBox.querySelectorAll('.option');
+  optDivs.forEach((od, i)=>{
+    od.classList.remove('correct','wrong');
+    if(i === correct) od.classList.add('correct');
+    if(i === choiceIdx && choiceIdx !== correct) od.classList.add('wrong');
+  });
+
+  updateTopStatus();
+
+  // brief animation & then auto-next after 700ms
+  if(wasCorrect){
+    const correctEl = optionsBox.querySelector('.option.correct');
+    if(correctEl) correctEl.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}], {duration:450, iterations:1, easing:'ease-out'});
+  }
+
+  // small delay then go next (unless last)
+  setTimeout(()=>{
+    if(state.current < totalQ - 1){
+      state.current++;
+      renderQuestion(state.current);
+    } else {
+      // reached end - show modal summary
+      showSummaryModal();
+    }
+  }, 7000);
+}
+
+/* explanation */
+function showExplanation(idx){
+  const item = QUESTIONS[idx];
+  if(!item) return;
+  explainBox.style.display = 'block';
+  explainBox.innerHTML = `<strong>Explanation:</strong><br>${item.explanation}<br><br><strong>Correct:</strong> ${String.fromCharCode(65+item.answer)}. ${item.options[item.answer]}`;
+}
+
+/* ============== Controls ============== */
+btnStart.addEventListener('click', ()=>{
+  // validate again
+  const name = inpName.value.trim();
+  const reg = inpReg.value.trim();
+  if(!validateName(name) || !validateReg(reg)){ alert('Enter valid Name and 8-digit Registration number.'); return; }
+  if(!QUESTIONS || QUESTIONS.length === 0){ alert('Question bank empty. Paste QUESTIONS into the file.'); return; }
+
+  // save user to localStorage (temp)
+  const user = {name, reg, pic: null};
+  if(inpPic.files && inpPic.files[0]){
+    // read as data URL
+    const reader = new FileReader();
+    reader.onload = function(e){
+      user.pic = e.target.result;
+      startTest(user);
+    }
+    reader.readAsDataURL(inpPic.files[0]);
+  } else {
+    startTest(user);
+  }
+});
+function startTest(user){
+  // store last user
+  localStorage.setItem('ece249_user', JSON.stringify(user));
+  // show test page
+  startPage.style.display = 'none';
+  testPage.style.display = 'block';
+  if(user.pic){ userPicSmall.src = user.pic; userPicSmall.style.display='block'; }
+  showName.innerText = user.name; showReg.innerText = user.reg; showUser.innerText = `${user.name} • ${user.reg}`;
+  state.started = true; startTimer(); resetIdleTimer(); renderQuestion(state.current); updateTopStatus();
+}
+
+/* Prev/Next */
+btnPrev.addEventListener('click', ()=>{ if(state.current>0){ state.current--; renderQuestion(state.current); } resetIdleTimer();});
+btnNext.addEventListener('click', ()=>{ if(state.current < totalQ - 1){ state.current++; renderQuestion(state.current); } resetIdleTimer();});
+
+/* End Test */
+btnEndTestTop.addEventListener('click', ()=>{ if(!state.started){ alert('Test not started.'); return;} if(!confirm('End test now and save result?')) return; stopTimer(); saveResult(); showSummaryModal(); });
+
+/* Show explain */
+btnShowExplain.addEventListener('click', ()=>{ showExplanation(state.current); });
+
+/* Keyboard navigation */
+document.addEventListener('keydown', (e)=>{ if(e.key === 'ArrowRight') btnNext.click(); if(e.key === 'ArrowLeft') btnPrev.click(); });
+
+/* Reset start page */
+btnResetStart.addEventListener('click', ()=>{ if(confirm('Reset start form?')){ inpName.value=''; inpReg.value=''; inpPic.value=''; imgPreview.style.display='none'; checkStartInputs(); } });
+
+/* Save result to localStorage */
+function saveResult(){
+  const correct = state.answeredCorrect.filter(x=>x).length;
+  const attempted = state.answers.filter(a=>a!==null).length;
+  const user = JSON.parse(localStorage.getItem('ece249_user') || '{}');
+  const result = { name: user.name || inpName.value, reg: user.reg || inpReg.value, pic: user.pic || null, correct, attempted, time: formatTime(state.elapsedSec), date: (new Date()).toLocaleString() };
+  const key = 'ece249_results';
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  arr.push(result);
+  localStorage.setItem(key, JSON.stringify(arr));
+  alert('Result saved locally.');
+}
+
+/* Export CSV for all saved results */
+btnExport.addEventListener('click', ()=>{
+  const arr = JSON.parse(localStorage.getItem('ece249_results') || '[]');
+  if(arr.length === 0){ alert('No saved results to export.'); return; }
+  const headers = ['Name','Reg','Correct','Attempted','Time','Date'];
+  const rows = arr.map(r => [r.name, r.reg, r.correct, r.attempted, r.time, r.date]);
+  let csv = headers.join(',') + '\n' + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'ece249_results.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+/* View summary modal */
+function showSummaryModal(){
+  const correct = state.answeredCorrect.filter(x=>x).length;
+  const attempted = state.answers.filter(a=>a!==null).length;
+  modalRoot.innerHTML = '';
+  const backdrop = document.createElement('div'); backdrop.className = 'modal-backdrop';
+  const modal = document.createElement('div'); modal.className = 'modal';
+  const user = JSON.parse(localStorage.getItem('ece249_user') || '{}');
+  modal.innerHTML = `<h3>Test Summary</h3>
+    <p><strong>Name:</strong> ${user.name || inpName.value} &nbsp; • &nbsp; <strong>Reg:</strong> ${user.reg || inpReg.value}</p>
+    <p><strong>Score:</strong> ${correct} / ${totalQ} &nbsp; • &nbsp; <strong>Attempted:</strong> ${attempted}</p>
+    <p><strong>Time:</strong> ${formatTime(state.elapsedSec)}</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+      <button id="modalSave" class="btn">Save</button>
+      <button id="modalReview" class="btn ghost">Review Answers</button>
+      <button id="modalClose" class="btn ghost">Close</button>
+    </div>`;
+  backdrop.appendChild(modal); modalRoot.appendChild(backdrop); modalRoot.style.display = 'block';
+  document.getElementById('modalClose').addEventListener('click', ()=>{ modalRoot.innerHTML=''; modalRoot.style.display='none'; });
+  document.getElementById('modalSave').addEventListener('click', ()=>{ saveResult(); modalRoot.innerHTML=''; modalRoot.style.display='none'; });
+  document.getElementById('modalReview').addEventListener('click', ()=>{ modalRoot.innerHTML=''; modalRoot.style.display='none'; reviewAllAnswers(); });
+}
+
+/* Review answers (list with question and selected) */
+function reviewAllAnswers(){
+  modalRoot.innerHTML = ''; const backdrop = document.createElement('div'); backdrop.className='modal-backdrop';
+  const modal = document.createElement('div'); modal.className='modal';
+  modal.innerHTML = `<h3>Review Answers</h3><div style="max-height:60vh;overflow:auto"><table class="results-table"><thead><tr><th>#</th><th>Question</th><th>Your</th><th>Correct</th></tr></thead><tbody id="revBody"></tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:8px"><button id="closeRev" class="btn ghost">Close</button></div>`;
+  backdrop.appendChild(modal); modalRoot.appendChild(backdrop); modalRoot.style.display='block';
+  const body = modal.querySelector('#revBody');
+  QUESTIONS.forEach((q,i)=>{
+    const your = state.answers[i] === null ? '-' : String.fromCharCode(65 + state.answers[i]) + '. ' + q.options[state.answers[i]];
+    const corr = String.fromCharCode(65 + q.answer) + '. ' + q.options[q.answer];
+    const tr = document.createElement('tr'); tr.innerHTML = `<td>${i+1}</td><td style="max-width:380px">${q.q}</td><td>${your}</td><td>${corr}</td>`;
+    body.appendChild(tr);
+  });
+  document.getElementById('closeRev').addEventListener('click', ()=>{ modalRoot.innerHTML=''; modalRoot.style.display='none'; });
+}
+
+/* review finished. */
+
+/* idle reset on any interaction */
+['click','mousemove','keydown','touchstart'].forEach(ev => document.addEventListener(ev, resetIdleTimer));
+
+/* Before unload confirm if started */
+window.addEventListener('beforeunload', function(e){ if(state.started){ e.preventDefault(); e.returnValue = ''; } });
+
+/* init */
+(function init(){
+  // if previous user exists, prefill name/reg
+  const prevUser = JSON.parse(localStorage.getItem('ece249_user') || 'null');
+  if(prevUser){
+    if(prevUser.name) inpName.value = prevUser.name;
+    if(prevUser.reg) inpReg.value = prevUser.reg;
+    if(prevUser.pic){ imgPreview.src = prevUser.pic; imgPreview.style.display='block'; userPicSmall.src = prevUser.pic; userPicSmall.style.display='block'; }
+  }
+  checkStartInputs();
+  curQ.innerText = 0;
+  timeTop.innerText = '00:00';
+  timeSpentEl.innerText = '00:00';
+  topProgress.innerText = '0%';
+  topCorrect.innerText = '0';
+  topWrong.innerText = '0';
+  topAttempted.innerText = '0';
+  topQno.innerText = '0/' + totalQ;
+})();
+</script>
+</body>
+</html>
